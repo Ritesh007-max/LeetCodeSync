@@ -12,18 +12,42 @@
 class Solution {
 public:
 
-    TreeNode* searchBST(TreeNode* root, int val) {
-        
-        while(root != nullptr && root->val != val) {
-            if(val < root->val) {
-                root = root->left;
-            }
-            else if(val > root->val) {
-                root = root->right;
-            }
+    TreeNode* search(TreeNode* root, int val) {
 
+        if(root == nullptr) {
+            return nullptr;
+        }
+
+        if(val > root->val) {
+            TreeNode* right = search(root->right, val);
+            return right;
+        }
+        
+        if(val < root->val) {
+            TreeNode* left = search(root->left, val);
+            return left;
         }
 
         return root;
+    };
+
+    TreeNode* searchBST(TreeNode* root, int val) {
+        
+        // while(root != nullptr && root->val != val) {
+        //     if(val < root->val) {
+        //         root = root->left;
+        //     }
+        //     else if(val > root->val) {
+        //         root = root->right;
+        //     }
+
+        // }
+
+        // return root;
+
+        TreeNode* newRoot = search(root, val);
+
+        return newRoot;
+
     }
 };
